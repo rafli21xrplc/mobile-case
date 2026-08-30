@@ -1,37 +1,48 @@
 import 'package:flutter/material.dart';
-import 'core/theme.dart';
-import 'views/main_navigation.dart';
+import 'user_model.dart';
 
-/// Entry Point Aplikasi (Sesi 1)
 void main() {
-  runApp(const MobileCaseApp());
+  // Simulasi JSON dari API
+  final Map<String, dynamic> jsonResponse = {
+    'name': 'Budi Santoso',
+    'age': 22,
+    // 'id', 'email', dan 'isActive'
+  };
+
+  // Konversi JSON ke Objek
+  final UserModel user = UserModel.fromJson(jsonResponse);
+
+  print('Nama: ${user.name}');
+  print('ID: ${user.id}');
+  print('Status: ${user.isActive}');
+
+  // Konversi kembali Objek ke JSON
+  print('To JSON: ${user.toJson()}');
+
+  runApp(const MyApp());
 }
 
-/// Root dari Aplikasi Flutter (Sesi 1 & 4)
-class MobileCaseApp extends StatelessWidget {
-  const MobileCaseApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Edu Flutter App',
-      // Menggunakan tema terpusat (Sesi 3)
-      theme: AppTheme.lightTheme,
-      
-      // Menonaktifkan banner debug di pojok kanan atas
       debugShowCheckedModeBanner: false,
-
-      // Konfigurasi Routing (Sesi 4)
-      // initialRoute adalah halaman pertama yang dibuka
-      initialRoute: '/',
-      
-      // routes adalah kumpulan "Named Routes" yang terdaftar
-      routes: {
-        '/': (context) => const MainNavigation(), // Rute '/' mengarah ke Navigasi Bawah
-        // Catatan: DetailView tidak bisa dipanggil lewat string map sederhana jika
-        // membutuhkan passing argument kompleks lewat constructor.
-        // DetailView didemonstrasikan menggunakan MaterialPageRoute (push) pada HomeView.
-      },
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Tugas 2 - User Model'),
+        ),
+        body: Center(
+          child: Text(
+            'Nama: Budi Santoso\n'
+            'ID: \n'
+            'Status: false',
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 24),
+          ),
+        ),
+      ),
     );
   }
 }
